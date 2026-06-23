@@ -1,0 +1,1068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corporate Dare Challenge 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --tertiary: #3b82f6;
+            --dark: #1e1b4b;
+            --darker: #0f172a;
+            --light: #f8fafc;
+            --accent: #fbbf24;
+            --success: #10b981;
+            --danger: #ef4444;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, #1a1a2e 50%, var(--dark) 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Floating background particles */
+        .background-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 20s infinite ease-in-out;
+            font-size: 2rem;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); opacity: 0.1; }
+            50% { transform: translateY(-30px) translateX(20px) rotate(180deg); opacity: 0.2; }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .header-title {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .sound-toggle, .reset-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--light);
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .sound-toggle:hover, .reset-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .energy-meter {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 15px;
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            min-width: 150px;
+        }
+
+        .energy-label {
+            font-size: 0.8rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .energy-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .energy-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--success), var(--accent));
+            width: 0%;
+            transition: width 0.6s ease;
+            border-radius: 4px;
+        }
+
+        .energy-text {
+            font-size: 0.75rem;
+            margin-top: 4px;
+            color: var(--light);
+        }
+
+        /* Main content area */
+        .main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+        /* Title section */
+        .title-section {
+            text-align: center;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .title-section h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent), var(--secondary), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .title-section p {
+            font-size: 1.2rem;
+            color: #a0aec0;
+            margin-bottom: 30px;
+        }
+
+        /* Stats section */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            animation: slideUp 0.6s ease;
+        }
+
+        .stat-card:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Wheel section */
+        .wheel-section {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 1;
+        }
+
+        .wheel {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(
+                from 0deg,
+                var(--primary),
+                var(--secondary),
+                var(--tertiary),
+                var(--accent),
+                var(--primary)
+            );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 800;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 40px rgba(251, 191, 36, 0.3), inset 0 0 40px rgba(0, 0, 0, 0.3);
+            animation: wheelFloat 3s ease-in-out infinite;
+            position: relative;
+        }
+
+        .wheel::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.2), transparent);
+            pointer-events: none;
+        }
+
+        @keyframes wheelFloat {
+            0%, 100% { transform: translateY(0px) scale(1); }
+            50% { transform: translateY(-10px) scale(1.02); }
+        }
+
+        @keyframes wheelSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(3600deg); }
+        }
+
+        .wheel.spinning {
+            animation: wheelSpin 3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .wheel-pointer {
+            position: absolute;
+            top: -20px;
+            width: 0;
+            height: 0;
+            border-left: 15px solid transparent;
+            border-right: 15px solid transparent;
+            border-top: 30px solid var(--accent);
+            z-index: 10;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+        }
+
+        /* Buttons */
+        .button {
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .button:hover::before {
+            left: 100%;
+        }
+
+        .button-primary {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+            border: 2px solid transparent;
+        }
+
+        .button-primary:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.5);
+        }
+
+        .button-primary:active:not(:disabled) {
+            transform: translateY(-1px);
+        }
+
+        .button-primary:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: scale(0.98);
+        }
+
+        .button-secondary {
+            background: var(--glass-bg);
+            color: var(--light);
+            border: 2px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .button-secondary:hover {
+            background: rgba(99, 102, 241, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* Dare reveal section */
+        .dare-reveal {
+            display: none;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .dare-reveal.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+        }
+
+        .dare-card {
+            background: var(--glass-bg);
+            border: 2px solid var(--glass-border);
+            padding: 50px 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            animation: cardReveal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dare-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 0% 0%, rgba(251, 191, 36, 0.1), transparent);
+            pointer-events: none;
+        }
+
+        .dare-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), transparent);
+            pointer-events: none;
+        }
+
+        .dare-header {
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .dare-text {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--light);
+            margin: 20px 0;
+            line-height: 1.4;
+            position: relative;
+            z-index: 1;
+        }
+
+        .dare-number {
+            font-size: 0.9rem;
+            color: #a0aec0;
+            margin-top: 20px;
+            font-weight: 600;
+        }
+
+        @keyframes cardReveal {
+            0% {
+                opacity: 0;
+                transform: scale(0.8) rotateX(20deg);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateX(0deg);
+            }
+        }
+
+        /* Timer section */
+        .timer-section {
+            display: none;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .timer-section.active {
+            display: flex;
+        }
+
+        .timer-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(var(--success) 0%, var(--success) var(--progress, 100%), rgba(255, 255, 255, 0.1) var(--progress, 100%));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--success);
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.3);
+            animation: timerPulse 1s ease-in-out infinite;
+            position: relative;
+        }
+
+        .timer-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--light);
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes timerPulse {
+            0%, 100% { box-shadow: 0 0 30px rgba(16, 185, 129, 0.3); }
+            50% { box-shadow: 0 0 50px rgba(16, 185, 129, 0.6); }
+        }
+
+        .timer-text {
+            font-size: 1.2rem;
+            color: #a0aec0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Completion screen */
+        .completion-screen {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .completion-screen.active {
+            display: block;
+        }
+
+        .completion-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin: 30px 0;
+            background: linear-gradient(135deg, var(--success), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: bounce 0.6s ease;
+        }
+
+        .confetti-burst {
+            position: fixed;
+            pointer-events: none;
+            animation: confettiFall 2s ease-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(200px) rotate(360deg);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-title {
+                font-size: 1.5rem;
+            }
+
+            .title-section h1 {
+                font-size: 2rem;
+            }
+
+            .dare-text {
+                font-size: 1.5rem;
+            }
+
+            .button {
+                padding: 14px 30px;
+                font-size: 1rem;
+            }
+
+            .stats-section {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .completion-title {
+                font-size: 2rem;
+            }
+
+            .wheel-section {
+                max-width: 300px;
+            }
+
+            .wheel {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 15px;
+            }
+
+            .header-title {
+                font-size: 1.2rem;
+            }
+
+            .title-section h1 {
+                font-size: 1.5rem;
+            }
+
+            .title-section p {
+                font-size: 1rem;
+            }
+
+            .stats-section {
+                gap: 15px;
+            }
+
+            .stat-card {
+                padding: 15px;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .dare-card {
+                padding: 30px 20px;
+            }
+
+            .dare-text {
+                font-size: 1.2rem;
+            }
+
+            .dare-header {
+                font-size: 1.2rem;
+            }
+
+            .button {
+                padding: 12px 24px;
+                font-size: 0.9rem;
+                letter-spacing: 1px;
+            }
+
+            .wheel-section {
+                max-width: 250px;
+            }
+
+            .wheel {
+                font-size: 1.5rem;
+            }
+
+            header {
+                flex-direction: column;
+                margin-bottom: 20px;
+            }
+
+            .header-controls {
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-particles" id="particles"></div>
+
+    <div class="container">
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Title Section -->
+            <div class="title-section">
+                <h1>🎉 DARE CHALLENGE 2026 🎉</h1>
+                <p>"Roll the wheel and let destiny choose your challenge."</p>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-label">Total Dares</div>
+                    <div class="stat-number" id="totalDares">30</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Remaining</div>
+                    <div class="stat-number" id="remainingDares">30</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Completed</div>
+                    <div class="stat-number" id="completedDares">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Completion %</div>
+                    <div class="stat-number" id="completionPercent">0%</div>
+                </div>
+            </div>
+
+            <!-- Wheel Section -->
+            <div class="wheel-section">
+                <div class="wheel-pointer"></div>
+                <div class="wheel" id="wheel">🎲</div>
+            </div>
+
+            <!-- Main interaction -->
+            <button class="button button-primary" id="rollBtn" style="margin-bottom: 20px;">
+                🎲 ROLL THE WHEEL
+            </button>
+
+            <!-- Dare Reveal -->
+            <div class="dare-reveal" id="dareReveal">
+                <div class="dare-card">
+                    <div class="dare-header">🎯 YOUR DARE</div>
+                    <div class="dare-text" id="dareText"></div>
+                    <div class="dare-number" id="dareNumber"></div>
+                </div>
+
+                <div class="timer-section" id="timerSection">
+                    <div class="timer-circle" id="timerCircle">
+                        <div class="timer-value" id="timerValue">45</div>
+                    </div>
+                    <div class="timer-text">⏱️ Time Remaining</div>
+                </div>
+
+                <button class="button button-primary" id="nextDareBtn">
+                    ➜ NEXT DARE
+                </button>
+            </div>
+
+            <!-- Completion Screen -->
+            <div class="completion-screen" id="completionScreen">
+                <h2 class="completion-title">🎉 ALL DARES COMPLETED 🎉</h2>
+                <p style="font-size: 1.3rem; color: #a0aec0; margin-bottom: 30px;">
+                    🏆 TEAM OUTING CHAMPIONS 🏆
+                </p>
+                <button class="button button-primary" id="completionResetBtn">
+                    🔄 START OVER
+                </button>
+            </div>
+
+            
+        </div>
+    </div>
+
+    <script>
+        // === Configuration ===
+        const DARES = [
+            "Introduce yourself as a movie character for 30 seconds.",
+            "Create a new handshake with the person next to you.",
+            "Compliment your reporting manager in a creative way.",
+            "Balance a book on your head for 30 seconds.",
+            "Pitch any object like a product.",
+            "Do a catwalk.",
+            "Do 10 pushups.",
+            "Do 5 situps.",
+            "Act like anyone from our team.",
+            "Mention 1 funny pro and 1 harmless con about the manager.",
+            "Say a tongue twister.",
+            "Draw an object in the air and make everyone guess it.",
+            "Speak only in questions for 2 minutes.",
+            "Demonstrate how to make tea/coffee like a cooking show host.",
+            "Act like a motivational speaker.",
+            "Describe your manager using only movie titles.",
+            "Tell a story using the words: Teams, Manager, Wi-Fi, Meet.",
+            "Explain your project role to a 5-year-old.",
+            "Speak in a different accent for 1 minute.",
+            "Act out a common office action in slow motion.",
+            "Become a human statue for 30 seconds.",
+            "Act out 'when Teams says you're on mute' without speaking.",
+            "Freeze in a funny pose until someone guesses.",
+            "Recite the alphabet backwards.",
+            "Act out an emoji.",
+            "Recreate a famous meme.",
+            "Perform 30 seconds of stand-up comedy.",
+            "Translate office words in a funny way.",
+            "Pretend to skip an invisible rope for 30 seconds.",
+            "Surprise Wildcard: Create a mini challenge on the spot!"
+        ];
+
+        const EMOJI_PARTICLES = ['🎉', '🎯', '🎲', '⭐', '🚀', '🎊', '✨', '🏆', '🎭', '💫'];
+        const TIMER_DURATION = 45;
+
+        // === State ===
+        let state = {
+            availableDares: [...DARES],
+            completedDares: [],
+            currentDare: null,
+            currentDareIndex: null,
+            isSpinning: false,
+            soundEnabled: true,
+            timerActive: false,
+            timerRemaining: TIMER_DURATION,
+            energy: 0
+        };
+
+        // === DOM Elements ===
+        const elements = {
+            wheel: document.getElementById('wheel'),
+            rollBtn: document.getElementById('rollBtn'),
+            dareReveal: document.getElementById('dareReveal'),
+            dareText: document.getElementById('dareText'),
+            dareNumber: document.getElementById('dareNumber'),
+            nextDareBtn: document.getElementById('nextDareBtn'),
+            completionScreen: document.getElementById('completionScreen'),
+            completionResetBtn: document.getElementById('completionResetBtn'),
+            remainingDares: document.getElementById('remainingDares'),
+            completedDares: document.getElementById('completedDares'),
+            completionPercent: document.getElementById('completionPercent'),
+            
+            timerSection: document.getElementById('timerSection'),
+            timerValue: document.getElementById('timerValue'),
+            timerCircle: document.getElementById('timerCircle'),
+            
+            particlesContainer: document.getElementById('particles')
+        };
+
+        // === Initialization ===
+        function init() {
+            createParticles();
+            updateStats();
+            addEventListeners();
+        }
+
+        function createParticles() {
+            elements.particlesContainer.innerHTML = '';
+            for (let i = 0; i < 15; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.textContent = EMOJI_PARTICLES[Math.floor(Math.random() * EMOJI_PARTICLES.length)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                elements.particlesContainer.appendChild(particle);
+            }
+        }
+
+        function addEventListeners() {
+            elements.rollBtn.addEventListener('click', handleRoll);
+            elements.nextDareBtn.addEventListener('click', handleNextDare);
+            elements.completionResetBtn.addEventListener('click', handleReset);
+            
+        }
+
+        // === Dare Selection ===
+        function handleRoll() {
+            if (state.isSpinning || state.availableDares.length === 0) return;
+
+            state.isSpinning = true;
+            elements.rollBtn.disabled = true;
+
+            // Spin animation
+            elements.wheel.classList.add('spinning');
+            playSound('spin');
+
+            // Select random dare
+            setTimeout(() => {
+                const randomIndex = Math.floor(Math.random() * state.availableDares.length);
+                state.currentDare = state.availableDares[randomIndex];
+                state.currentDareIndex = DARES.indexOf(state.currentDare) + 1;
+
+                // Remove from available
+                state.availableDares.splice(randomIndex, 1);
+
+                // Reveal dare
+                revealDare();
+
+                elements.wheel.classList.remove('spinning');
+                elements.rollBtn.disabled = false;
+                state.isSpinning = false;
+            }, 3000);
+        }
+
+        function revealDare() {
+            elements.dareText.textContent = state.currentDare;
+            elements.dareNumber.textContent = `Dare #${state.currentDareIndex}`;
+
+            elements.rollBtn.style.display = 'none';
+            elements.dareReveal.classList.add('active');
+
+            burstConfetti();
+            playSound('reveal');
+            startTimer();
+        }
+
+        function handleNextDare() {
+            stopTimer();
+
+            state.completedDares.push(state.currentDare);
+            state.currentDare = null;
+            state.currentDareIndex = null;
+
+            
+
+            if (state.availableDares.length === 0) {
+                showCompletionScreen();
+            } else {
+                elements.dareReveal.classList.remove('active');
+                elements.rollBtn.style.display = 'block';
+                updateStats();
+
+                
+            }
+        }
+
+        function showCompletionScreen() {
+            elements.dareReveal.classList.remove('active');
+            elements.completionScreen.classList.add('active');
+            triggerGrandCelebration();
+            playSound('completion');
+        }
+
+        // === Timer ===
+        function startTimer() {
+            state.timerRemaining = TIMER_DURATION;
+            elements.timerValue.textContent = TIMER_DURATION;
+            state.timerActive = true;
+            elements.timerSection.classList.add('active');
+            
+
+            const timerInterval = setInterval(() => {
+                state.timerRemaining--;
+                updateTimerDisplay();
+
+                if (state.timerRemaining <= 0) {
+                    clearInterval(timerInterval);
+                    state.timerActive = false;
+                    playSound('timeup');
+                }
+            }, 1000);
+        }
+
+        function stopTimer() {
+            state.timerActive = false;
+            elements.timerSection.classList.remove('active');
+        }
+
+        function updateTimerDisplay() {
+            const progress = ((TIMER_DURATION - state.timerRemaining) / TIMER_DURATION) * 100;
+            elements.timerValue.textContent = state.timerRemaining;
+            elements.timerCircle.style.setProperty('--progress', progress + '%');
+        }
+
+        
+
+        // === Stats ===
+        function updateStats() {
+            const completed = state.completedDares.length;
+            const remaining = state.availableDares.length;
+            const total = DARES.length;
+            const percent = Math.round((completed / total) * 100);
+
+            elements.remainingDares.textContent = remaining;
+            elements.completedDares.textContent = completed;
+            elements.completionPercent.textContent = percent + '%';
+        }
+
+        // === Reset ===
+        function confirmReset() {
+            if (confirm('Reset all challenges? This cannot be undone.')) {
+                handleReset();
+            }
+        }
+
+        function handleReset() {
+            state = {
+                availableDares: [...DARES],
+                completedDares: [],
+                currentDare: null,
+                currentDareIndex: null,
+                isSpinning: false,
+                soundEnabled: state.soundEnabled,
+                timerActive: false,
+                timerRemaining: TIMER_DURATION,
+                energy: 0
+            };
+
+            elements.dareReveal.classList.remove('active');
+            elements.completionScreen.classList.remove('active');
+            elements.rollBtn.style.display = 'block';
+            stopTimer();
+            updateStats();
+         
+
+            playSound('reset');
+        }
+
+        // === Sound ===
+        function toggleSound() {
+            state.soundEnabled = !state.soundEnabled;
+            elements.soundToggle.textContent = state.soundEnabled ? '🔊 Sound ON' : '🔇 Sound OFF';
+        }
+
+        function playSound(type) {
+            if (!state.soundEnabled) return;
+
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+
+            switch (type) {
+                case 'spin':
+                    oscillator.frequency.value = 400;
+                    gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.5);
+                    break;
+                case 'reveal':
+                    oscillator.frequency.value = 800;
+                    gain.gain.setValueAtTime(0.2, audioContext.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.3);
+                    break;
+                case 'timeup':
+                    oscillator.frequency.value = 1200;
+                    gain.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.4);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.4);
+                    break;
+                case 'completion':
+                    oscillator.frequency.value = 600;
+                    gain.gain.setValueAtTime(0.2, audioContext.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.6);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.6);
+                    break;
+            }
+        }
+
+        // === Effects ===
+        function burstConfetti() {
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti-burst';
+                confetti.textContent = EMOJI_PARTICLES[Math.floor(Math.random() * EMOJI_PARTICLES.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = Math.random() * 50 + 'vh';
+                confetti.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                confetti.style.setProperty('--tx', (Math.random() - 0.5) * 200 + 'px');
+                confetti.style.setProperty('--ty', Math.random() * 200 + 100 + 'px');
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 2000);
+            }
+        }
+
+        function triggerGrandCelebration() {
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti-burst';
+                confetti.textContent = ['🎉', '🏆', '⭐', '✨', '🎊'][Math.floor(Math.random() * 5)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = Math.random() * 100 + 'vh';
+                confetti.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                document.body.appendChild(confetti);
+
+                setTimeout(() => confetti.remove(), 2500);
+            }
+        }
+
+        // === Start ===
+        init();
+    </script>
+</body>
+</html>
